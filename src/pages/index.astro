@@ -52,14 +52,21 @@ const repos = [
         <p class="lead" data-reveal style="--i:2">
           Un baúl de escritorio para guardar los repositorios que te importan, ordenarlos en colecciones y abrirlos con un clic. Sin cuentas ni servidores.
         </p>
-        <div class="cta-row" data-reveal style="--i:3">
+        <div class="cta-row os-row" data-reveal style="--i:3">
           <a class="btn primary" href={RELEASES_URL} data-dl="linux">
-            <Icon name="download" size={19} stroke={2.2} />
-            Descargar para Linux <span data-version-btn></span>
+            <Icon name="linux" size={19} stroke={2.2} />
+            Linux
           </a>
-          <a class="btn" href={REPO_URL} target="_blank" rel="noopener"><Icon name="branch" size={18} /> Ver en GitHub</a>
+          <a class="btn primary" href={RELEASES_URL} data-dl="windows">
+            <Icon name="windows" size={19} stroke={2.2} />
+            Windows
+          </a>
+          <a class="btn primary" href={RELEASES_URL} data-dl="mac">
+            <Icon name="apple" size={19} stroke={2.2} />
+            Mac
+          </a>
         </div>
-        <p class="meta-line" data-reveal style="--i:4">Instalador .deb · <span data-size>gratis y de código abierto</span></p>
+        <p class="meta-line" data-reveal style="--i:4">Gratis y de código abierto · <span data-version>v1.1.0</span></p>
 
         <div class="stage" data-reveal style="--i:5">
           <div class="tilt" id="tilt"><AppMock /></div>
