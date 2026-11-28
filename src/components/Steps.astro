@@ -1,0 +1,30 @@
+---
+import AppMock from './AppMock.astro'
+---
+
+<div class="steps">
+  <div class="step-list">
+    <article class="step active" data-step="1">
+      <span class="num">1</span>
+      <h3>Pega el enlace y listo</h3>
+      <p>Copia la URL de un repositorio y pulsa Ctrl + V. Gituby crea la tarjeta sola, con su portada, descripción y lenguaje, y la deja en la colección donde estés.</p>
+      <div class="keys"><kbd>Ctrl</kbd><kbd>V</kbd></div>
+    </article>
+    <article class="step" data-step="2">
+      <span class="num">2</span>
+      <h3>Busca directo en GitHub</h3>
+      <p>Encuentra repositorios o explora los de un usuario, marca varios y añádelos de una vez a la colección que quieras, sin salir de la app.</p>
+      <div class="keys"><kbd>Ctrl</kbd><kbd>G</kbd></div>
+    </article>
+    <article class="step" data-step="3">
+      <span class="num">3</span>
+      <h3>Organiza a tu manera</h3>
+      <p>Crea colecciones con su propio color, filtra por etiquetas y ordena como prefieras. Un clic en la tarjeta abre el repositorio en tu navegador.</p>
+      <div class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></div>
+    </article>
+  </div>
+
+  <div class="sticky" data-reveal="right">
+    <AppMock stage id="device" />
+  </div>
+</div>

@@ -1,0 +1,190 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import AppMock from '../components/AppMock.astro'
+import Steps from '../components/Steps.astro'
+import Icon from '../components/Icon.astro'
+import { REPO_URL, RELEASES_URL } from '../config'
+
+const features = [
+  { i: 'clipboard', t: 'Pega y guarda', d: 'Ctrl + V con un enlace copiado y la tarjeta se crea sola: portada, descripción y lenguaje incluidos.' },
+  { i: 'search', t: 'Búsqueda en GitHub', d: 'Busca repositorios o explora los de un usuario, selecciona varios y añádelos de una vez.' },
+  { i: 'folder', t: 'Colecciones con color', d: 'Agrupa tus repos por proyecto o tema y dale a cada colección su propio color.' },
+  { i: 'tag', t: 'Etiquetas y filtros', d: 'Filtra por etiquetas, favoritos o fecha, y ordena como quieras desde un solo panel.' },
+  { i: 'database', t: 'Copia de seguridad', d: 'Exporta toda tu biblioteca a un JSON e impórtala cuando quieras. Lo repetido se omite solo.' },
+  { i: 'layers', t: 'Tarjetas a tu gusto', d: 'Oculta categoría, nombre, descripción o etiquetas para ver la biblioteca como prefieras.' },
+]
+const shortcuts = [
+  { l: 'Buscar en la biblioteca', k: ['Ctrl', 'K'] },
+  { l: 'Añadir un repositorio', k: ['Ctrl', 'N'] },
+  { l: 'Buscar en GitHub', k: ['Ctrl', 'G'] },
+  { l: 'Pegar desde el portapapeles', k: ['Ctrl', 'V'] },
+  { l: 'Mostrar u ocultar el panel', k: ['Ctrl', 'B'] },
+  { l: 'Guardar o añadir', k: ['Ctrl', '↵'] },
+]
+const repos = [
+  ['blender/blender', '#e07b39'],
+  ['aseprite/aseprite', '#3b66e0'],
+  ['godotengine/godot', '#2fbf71'],
+  ['KDE/krita', '#a855f7'],
+  ['obsproject/obs-studio', '#3b66e0'],
+  ['penpot/penpot', '#e07b39'],
+  ['tauri-apps/tauri', '#22b8cf'],
+  ['withastro/astro', '#a855f7'],
+]
+---
+
+<Layout
+  title="Gituby — tu baúl de repositorios de escritorio"
+  description="Gituby guarda tus repositorios en tarjetas visuales, organizadas por colecciones y etiquetas, y los abre en tu navegador con un clic. Sin cuentas, todo en tu equipo."
+>
+  <Nav />
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="glow a"></div>
+      <div class="glow b"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative">
+        <span class="pill" data-reveal><b>Nuevo</b> Gituby <span data-version>v1.0.0</span> ya está disponible</span>
+        <h1 data-reveal style="--i:1">Tus repositorios,<br /><span class="gradient-text">siempre a mano.</span></h1>
+        <p class="lead" data-reveal style="--i:2">
+          Un baúl de escritorio para guardar los repositorios que te importan, ordenarlos en colecciones y abrirlos con un clic. Sin cuentas ni servidores.
+        </p>
+        <div class="cta-row" data-reveal style="--i:3">
+          <a class="btn primary" href={RELEASES_URL} data-download>
+            <Icon name="download" size={19} stroke={2.2} />
+            Descargar para Linux <span data-version-btn></span>
+          </a>
+          <a class="btn" href={REPO_URL} target="_blank" rel="noopener"><Icon name="branch" size={18} /> Ver en GitHub</a>
+        </div>
+        <p class="meta-line" data-reveal style="--i:4">Instalador .deb · <span data-size>gratis y de código abierto</span></p>
+
+        <div class="stage" data-reveal style="--i:5">
+          <div class="tilt" id="tilt"><AppMock /></div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            {
+              [...repos, ...repos].map(([n, c]) => (
+                <span class="chip" style={`--c:${c}`}>
+                  <img src={`https://github.com/${n.split('/')[0]}.png?size=40`} alt="" width="20" height="20" loading="lazy" onerror="this.replaceWith(document.createElement('i'))" />
+                  {n}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funciones -->
+    <section class="block" id="funciones">
+      <div class="wrap center">
+        <span class="eyebrow" data-reveal>Funciones</span>
+        <h2 class="title" data-reveal style="--i:1">Todo lo que necesitas,<br />nada de lo que sobra.</h2>
+        <p class="sub" data-reveal style="--i:2">Pensado para quien guarda repositorios todo el día y quiere encontrarlos en segundos.</p>
+        <div class="features" style="text-align:left">
+          {
+            features.map((f, i) => (
+              <article class="feature" data-reveal style={`--i:${i % 3}`}>
+                <span class="ico">
+                  <Icon name={f.i} size={24} />
+                </span>
+                <h3>{f.t}</h3>
+                <p>{f.d}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="block" id="como-funciona">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow" data-reveal>Cómo funciona</span>
+          <h2 class="title" data-reveal style="--i:1">De enlace a biblioteca<br />en tres pasos.</h2>
+        </div>
+        <Steps />
+      </div>
+    </section>
+
+    <!-- Privacidad / números -->
+    <section class="block">
+      <div class="wrap center">
+        <span class="eyebrow" data-reveal>Tuyo y local</span>
+        <h2 class="title" data-reveal style="--i:1">Sin cuentas. Sin nube.<br />Sin sorpresas.</h2>
+        <p class="sub" data-reveal style="--i:2">Tus datos viven en tu equipo y puedes llevártelos cuando quieras con una copia de seguridad.</p>
+        <div class="stats">
+          <div class="stat" data-reveal style="--i:0"><strong><span data-count="0">0</span></strong><span>cuentas necesarias</span></div>
+          <div class="stat" data-reveal style="--i:1"><strong><span data-count="0">0</span></strong><span>servidores propios</span></div>
+          <div class="stat" data-reveal style="--i:2"><strong><span data-count="100">0</span>%</strong><span>datos en tu equipo</span></div>
+          <div class="stat" data-reveal style="--i:3"><strong><span data-count="1">0</span> clic</strong><span>para abrir un repositorio</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atajos -->
+    <section class="block" id="atajos">
+      <div class="wrap center">
+        <span class="eyebrow" data-reveal>Teclado</span>
+        <h2 class="title" data-reveal style="--i:1">Rápido como tus manos.</h2>
+        <p class="sub" data-reveal style="--i:2">Atajos para todo lo importante. En macOS, Ctrl pasa a ser ⌘.</p>
+        <div class="keys-grid" style="text-align:left">
+          {
+            shortcuts.map((s, i) => (
+              <div class="key-card" data-reveal style={`--i:${i % 3}`}>
+                <span>{s.l}</span>
+                <span class="k">
+                  {s.k.map((k) => (
+                    <kbd>{k}</kbd>
+                  ))}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Descarga -->
+    <section id="descargar">
+      <div class="wrap">
+        <div class="download" data-reveal>
+          <span class="eyebrow">Descarga</span>
+          <h2 style="margin-top:14px">Llévate Gituby<br /><span class="gradient-text">a tu escritorio.</span></h2>
+          <p class="sub">Gratis, ligero y de código abierto. Disponible para Linux como paquete .deb.</p>
+          <div class="cta-row">
+            <a class="btn primary" href={RELEASES_URL} data-download>
+              <Icon name="download" size={19} stroke={2.2} />
+              Descargar .deb <span data-version-btn></span>
+            </a>
+            <a class="btn" href={RELEASES_URL} target="_blank" rel="noopener">Todas las versiones <Icon name="arrow" size={17} /></a>
+          </div>
+          <div class="install">
+            <code id="install-cmd"><b>$</b> sudo apt install ./<span data-filename>Gituby_1.0.0_amd64.deb</span></code>
+            <button class="btn small copy" id="copy" type="button" aria-label="Copiar comando">
+              <Icon name="copy" size={16} /> <span>Copiar</span>
+            </button>
+          </div>
+          <p class="fine">Ejecútalo desde la carpeta donde se descargó el archivo. <span data-size-note></span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} Gituby · Licencia MIT</span>
+      <div class="foot-links">
+        <a href={REPO_URL} target="_blank" rel="noopener">GitHub</a>
+        <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener">Versiones</a>
+        <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener">Reportar un problema</a>
+      </div>
+    </div>
+  </footer>
+</Layout>

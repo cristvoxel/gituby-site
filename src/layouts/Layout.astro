@@ -1,0 +1,41 @@
+---
+import '../styles/global.css'
+import '../styles/app.css'
+import { withBase } from '../config'
+
+interface Props {
+  title: string
+  description: string
+}
+const { title, description } = Astro.props
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('gituby:web-theme')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f6fb" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href={withBase('favicon.png')} />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <meta property="og:image" content={withBase('logo.png')} />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+    <slot />
+    <script>
+      import '../scripts/main.ts'
+    </script>
+  </body>
+</html>

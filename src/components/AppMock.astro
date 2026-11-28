@@ -1,0 +1,217 @@
+---
+import Icon from './Icon.astro'
+import { withBase } from '../config'
+
+interface Props {
+  /** Si es true, la maqueta cambia de escena (paso 1, 2 o 3) según data-scene */
+  stage?: boolean
+  id?: string
+}
+const { stage = false, id } = Astro.props
+
+/* Las mismas colecciones y colores que usa la app */
+const cols = {
+  d3: { n: 'Gráficos 3D', c: '#e07b39' },
+  px: { n: 'Pixel art', c: '#3b66e0' },
+  gm: { n: 'Juegos', c: '#2fbf71' },
+  il: { n: 'Ilustración', c: '#a855f7' },
+}
+const cards = [
+  { t: 'Blender', d: 'Official mirror of Blender', col: cols.d3, repo: 'blender/blender', tag: 'python', v: 0, m: true },
+  { t: 'Aseprite', d: 'Animated sprite editor & pixel art tool (Windows, macOS, Linux)', col: cols.px, repo: 'aseprite/aseprite', tag: 'c++', v: 1 },
+  { t: 'Godot Engine', d: 'Multi-platform 2D and 3D game engine', col: cols.gm, repo: 'godotengine/godot', tag: 'engine', v: 2 },
+  { t: 'Krita', d: 'Krita is a free and open source painting application', col: cols.il, repo: 'KDE/krita', tag: 'qt', v: 3, fav: true },
+  { t: 'OBS Studio', d: 'Free and open source software for live streaming and screen recording', col: cols.px, repo: 'obsproject/obs-studio', tag: 'video', v: 4 },
+  { t: 'Penpot', d: 'The open-source design tool for design and code collaboration', col: cols.d3, repo: 'penpot/penpot', tag: 'design', v: 5, m: true },
+]
+---
+
+<div class="ap-scale">
+  <div class="ap dark" id={id} data-scene={stage ? '1' : undefined} aria-label="Vista de la aplicación Gituby">
+    <div class="ap-bar"><i></i><i></i><i></i><span>Gituby</span></div>
+
+    <div class="ap-body">
+      <!-- ───── Aside ───── -->
+      <aside class="ap-side">
+        <div class="ap-brand">
+          <img class="ap-logo" src={withBase('logo.png')} alt="" width="38" height="38" />
+          <b>Gituby</b>
+        </div>
+        <div class="ap-add-row">
+          <span class="ap-add"><Icon name="plus" size={15} stroke={2.2} /> Añadir repositorio</span>
+          <span class="ap-ghbtn"><Icon name="branch" size={17} /></span>
+        </div>
+        <ul class="ap-nav">
+          <li class="on" data-n="all"><Icon name="layers" size={16} /> <span>Todos</span> <small>6</small></li>
+          <li><Icon name="star" size={16} /> <span>Favoritos</span> <small>1</small></li>
+          <li><Icon name="inbox" size={16} /> <span>Sin clasificar</span> <small>0</small></li>
+        </ul>
+        <div class="ap-coltitle"><span>Colecciones</span><i><Icon name="plus" size={13} stroke={2.2} /></i></div>
+        <ul class="ap-nav cols">
+          <li data-n="d3" style={`--c:${cols.d3.c}`}><i class="sq"></i> <span>{cols.d3.n}</span> <small>2</small></li>
+          <li style={`--c:${cols.px.c}`}><i class="sq"></i> <span>{cols.px.n}</span> <small>2</small></li>
+          <li style={`--c:${cols.gm.c}`}><i class="sq"></i> <span>{cols.gm.n}</span> <small>1</small></li>
+          <li style={`--c:${cols.il.c}`}><i class="sq"></i> <span>{cols.il.n}</span> <small>1</small></li>
+        </ul>
+      </aside>
+
+      <!-- ───── Contenido ───── -->
+      <div class="ap-main">
+        <div class="ap-top">
+          <span class="ap-ib"><Icon name="panel" size={17} /></span>
+          <span class="ap-search"><Icon name="search" size={15} /> Buscar por nombre, etiqueta o lenguaje… <kbd>Ctrl K</kbd></span>
+          <span class="ap-grow"></span>
+          <button type="button" class="ap-ib on" data-ap-theme aria-label="Cambiar entre tema claro y oscuro"><Icon name="moon" size={16} /></button>
+          <span class="ap-seg"><i class="on"><Icon name="grid" size={15} /></i><i><Icon name="list" size={15} /></i></span>
+          <span class="ap-ib"><Icon name="settings" size={16} /></span>
+        </div>
+
+        <div class="ap-head">
+          <div>
+            <h3>
+              <span class="t-all">Todos los repositorios</span>
+              <span class="t-col">Gráficos 3D</span>
+            </h3>
+            <p>
+              <span class="t-all">6 repositorios en 4 colecciones · guardado en tu equipo</span>
+              <span class="t-col">2 repositorios</span>
+            </p>
+          </div>
+          <span class="ap-filter"><Icon name="sliders" size={15} /> Filtros <span class="ap-badge">1</span> <Icon name="chevron" size={14} /></span>
+        </div>
+
+        <div class="ap-grid">
+          {
+            stage && (
+              <article class="ap-card sk" aria-hidden="true">
+                <div class="cover"></div>
+                <div class="body">
+                  <span class="l w1"></span>
+                  <span class="l w2"></span>
+                  <span class="l w3"></span>
+                </div>
+              </article>
+            )
+          }
+          {
+            cards.map((c) => (
+              <article class:list={['ap-card', c.m && 'm']} style={`--t:${c.col.c};--v:${c.v}`}>
+                <div class="cover">
+                  <div class="art">
+                    <span class="s1"></span>
+                    <span class="s2"></span>
+                    <span class="s3"></span>
+                  </div>
+                  <img class="shot" src={`https://opengraph.githubassets.com/1/${c.repo}`} alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
+                  <span class="pill"><i></i>{c.col.n}</span>
+                  <span class:list={['star', c.fav && 'on']}>
+                    <Icon name="star" size={15} stroke={1.9} />
+                  </span>
+                </div>
+                <div class="body">
+                  <h4>{c.t}</h4>
+                  <p>{c.d}</p>
+                  <span class="tags"><em>#{c.tag}</em></span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* ───── Escena 1 · pegar ───── */}
+      {
+        stage && (
+          <div class="ap-ov paste">
+            <div class="keycap">
+              <kbd>Ctrl</kbd>
+              <kbd>V</kbd>
+            </div>
+          </div>
+        )
+      }
+
+      {/* ───── Escena 3 · panel de filtros ───── */}
+      {
+        stage && (
+          <div class="ap-ov filters">
+            <div class="panel">
+              <div class="row">
+                <Icon name="sliders" size={15} /> <b>Ordenar por</b> <span>Más recientes</span> <Icon name="chevron" size={14} />
+              </div>
+              <div class="row open">
+                <Icon name="tag" size={15} /> <b>Etiquetas</b> <span class="cnt">1</span> <Icon name="chevron" size={14} />
+              </div>
+              <div class="tagbox">
+                <span class="sr"><Icon name="search" size={13} /> Buscar etiqueta…</span>
+                <span class="opt on"><i class="chk"><Icon name="check" size={11} stroke={3.4} /></i>python <small>1</small></span>
+                <span class="opt"><i class="chk"></i>c++ <small>1</small></span>
+                <span class="opt"><i class="chk"></i>engine <small>1</small></span>
+              </div>
+              <div class="fav"><div><b>Solo favoritos</b><small>Muestra las cards con estrella</small></div><span class="sw"><i></i></span></div>
+              <div class="date"><b>Guardados en</b>
+                <span class="seg3"><i class="on">Siempre</i><i>30 días</i><i>7 días</i></span>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    {/* ───── Escena 2 · modal de GitHub ───── */}
+    {
+      stage && (
+        <div class="ap-ov github">
+          <div class="modal">
+            <div class="mh">
+              <span class="mi"><Icon name="branch" size={20} stroke={2} /></span>
+              <div>
+                <h5>Buscar en GitHub</h5>
+                <p>Encuentra repositorios o explora los de un usuario y guárdalos de una vez.</p>
+              </div>
+              <span class="mx"><Icon name="x" size={16} /></span>
+            </div>
+            <div class="mrow">
+              <span class="msearch"><Icon name="search" size={16} /> <u>blender addon</u></span>
+              <span class="mcol"><i></i><span><em>En </em>Gráficos 3D</span><Icon name="chevron" size={15} /></span>
+            </div>
+            <div class="mseg">
+              <span class="seg2"><i class="on"><Icon name="book" size={14} /> Repositorios</i><i><Icon name="user" size={14} /> Usuarios</i></span>
+              <small>12.480 repositorios</small>
+            </div>
+            <div class="mlist">
+              <div class="r sel" style="--i:0"><i class="cb"><Icon name="check" size={12} stroke={3.4} /></i><img class="av" src="https://github.com/blender.png?size=72" alt="" onerror="this.removeAttribute('src')" /><div><p><em>blender /</em> blender</p><small>Official mirror of Blender</small><s><i style="background:#3572A5"></i>Python · ★ 14,2 mil</s></div></div>
+              <div class="r" style="--i:1"><i class="cb"><Icon name="check" size={12} stroke={3.4} /></i><img class="av" src="https://github.com/aseprite.png?size=72" alt="" onerror="this.removeAttribute('src')" /><div><p><em>aseprite /</em> aseprite</p><small>Animated sprite editor &amp; pixel art tool</small><s><i style="background:#f34b7d"></i>C++ · ★ 31,8 mil</s></div></div>
+              <div class="r sel" style="--i:2"><i class="cb"><Icon name="check" size={12} stroke={3.4} /></i><img class="av" src="https://github.com/godotengine.png?size=72" alt="" onerror="this.removeAttribute('src')" /><div><p><em>godotengine /</em> godot</p><small>Multi-platform 2D and 3D game engine</small><s><i style="background:#178600"></i>C++ · ★ 98,5 mil</s></div></div>
+            </div>
+            <div class="mfoot">
+              <span class="stack"><i style="--a:#f4a870;--b:#e07b39"></i><i style="--a:#6fd49b;--b:#2fbf71"></i></span>
+              <b>2 seleccionados</b>
+              <span class="grow"></span>
+              <span class="clear">Limpiar</span>
+              <span class="go"><Icon name="check" size={15} stroke={2.4} /> Añadir 2 repositorios <kbd>Ctrl ↵</kbd></span>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    {/* ───── Avisos (los mismos que la app) ───── */}
+    {
+      stage ? (
+        <div class="ap-toast loading">
+          <i class="ti"><span class="spin"></span></i>
+          <span>Añadiendo repositorio <b>1 de 1</b></span>
+          <span class="tb">Cancelar</span>
+          <span class="bar"></span>
+        </div>
+      ) : (
+        <div class="ap-toast ok">
+          <i class="ti"><Icon name="check" size={14} stroke={3} /></i>
+          <span>Guardado en <b>Pixel art</b></span>
+          <span class="tb">Deshacer</span>
+        </div>
+      )
+    }
+  </div>
+</div>
