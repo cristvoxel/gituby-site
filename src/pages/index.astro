@@ -53,7 +53,7 @@ const repos = [
           Un baúl de escritorio para guardar los repositorios que te importan, ordenarlos en colecciones y abrirlos con un clic. Sin cuentas ni servidores.
         </p>
         <div class="cta-row" data-reveal style="--i:3">
-          <a class="btn primary" href={RELEASES_URL} data-download>
+          <a class="btn primary" href={RELEASES_URL} data-dl="linux">
             <Icon name="download" size={19} stroke={2.2} />
             Descargar para Linux <span data-version-btn></span>
           </a>
@@ -157,21 +157,34 @@ const repos = [
         <div class="download" data-reveal>
           <span class="eyebrow">Descarga</span>
           <h2 style="margin-top:14px">Llévate Gituby<br /><span class="gradient-text">a tu escritorio.</span></h2>
-          <p class="sub">Gratis, ligero y de código abierto. Disponible para Linux como paquete .deb.</p>
-          <div class="cta-row">
-            <a class="btn primary" href={RELEASES_URL} data-download>
-              <Icon name="download" size={19} stroke={2.2} />
-              Descargar .deb <span data-version-btn></span>
+          <p class="sub">Gratis, ligero y de código abierto. Disponible para Linux, Windows y macOS.</p>
+          <div class="cta-row os-row">
+            <a class="btn primary" href={RELEASES_URL} data-dl="linux">
+              <Icon name="linux" size={19} stroke={2.2} />
+              Linux
             </a>
-            <a class="btn" href={RELEASES_URL} target="_blank" rel="noopener">Todas las versiones <Icon name="arrow" size={17} /></a>
+            <a class="btn primary" href={RELEASES_URL} data-dl="windows">
+              <Icon name="windows" size={19} stroke={2.2} />
+              Windows
+            </a>
+            <a class="btn primary" href={RELEASES_URL} data-dl="mac">
+              <Icon name="apple" size={19} stroke={2.2} />
+              Mac
+            </a>
           </div>
+          <p class="alt-links">
+            <a href={RELEASES_URL} data-dl="appimage">Linux AppImage</a>
+            <a href={RELEASES_URL} data-dl="portable">Windows portable (.zip)</a>
+            <a href={RELEASES_URL} data-dl="mac-intel">Mac con Intel</a>
+            <a href={RELEASES_URL} target="_blank" rel="noopener">Todas las versiones</a>
+          </p>
           <div class="install">
             <code id="install-cmd"><b>$</b> sudo apt install ./<span data-filename>Gituby_1.0.0_amd64.deb</span></code>
             <button class="btn small copy" id="copy" type="button" aria-label="Copiar comando">
               <Icon name="copy" size={16} /> <span>Copiar</span>
             </button>
           </div>
-          <p class="fine">Ejecútalo desde la carpeta donde se descargó el archivo. <span data-size-note></span></p>
+          <p class="fine">En Linux, ejecútalo desde la carpeta donde se descargó el .deb. <span data-size-note></span></p>
         </div>
       </div>
     </section>

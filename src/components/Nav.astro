@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro'
-import { REPO_URL, RELEASES_URL, withBase } from '../config'
+import { REPO_URL, withBase } from '../config'
 ---
 
 <header class="nav" id="nav">
@@ -13,15 +13,14 @@ import { REPO_URL, RELEASES_URL, withBase } from '../config'
       <a href="#funciones">Funciones</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#atajos">Atajos</a>
-      <a href={REPO_URL} target="_blank" rel="noopener">GitHub</a>
     </nav>
     <button type="button" class="theme-btn" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
       <span class="i-moon"><Icon name="moon" size={18} /></span>
       <span class="i-sun"><Icon name="sun" size={18} /></span>
     </button>
-    <a class="btn primary small" href={RELEASES_URL} data-download>
-      <Icon name="download" size={17} stroke={2.2} />
-      Descargar
+    <a class="btn primary small" href={REPO_URL} target="_blank" rel="noopener">
+      <Icon name="branch" size={17} stroke={2.2} />
+      GitHub
     </a>
   </div>
 </header>

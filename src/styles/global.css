@@ -742,6 +742,33 @@ kbd {
 .download .sub {
   margin-inline: auto;
 }
+.os-row {
+  margin-top: 34px;
+}
+.os-row .btn {
+  min-width: 156px;
+  justify-content: center;
+}
+.alt-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.alt-links a {
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--tint) / 0.25);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.alt-links a:hover {
+  color: var(--indigo-2);
+  text-decoration-color: currentColor;
+}
 .install {
   display: flex;
   align-items: center;

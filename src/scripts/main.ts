@@ -131,15 +131,29 @@ async function loadRelease() {
     const res = await fetch(API_LATEST, { headers: { Accept: 'application/vnd.github+json' } })
     if (!res.ok) return
     const rel = (await res.json()) as { tag_name: string; assets: Asset[] }
-    const deb = rel.assets.find((a) => a.name.toLowerCase().endsWith('.deb'))
-    if (!deb) return
+    const find = (test: (n: string) => boolean) => rel.assets.find((a) => test(a.name.toLowerCase()))
+    const deb = find((n) => n.endsWith('.deb'))
+    const files: Record<string, Asset | undefined> = {
+      linux: deb,
+      appimage: find((n) => n.endsWith('.appimage')),
+      windows: find((n) => n.endsWith('-setup.exe') || n.endsWith('.exe')),
+      portable: find((n) => n.endsWith('_portable.zip')),
+      mac: find((n) => n.endsWith('.dmg') && n.includes('aarch64')),
+      'mac-intel': find((n) => n.endsWith('.dmg') && !n.includes('aarch64')),
+    }
+    /* Cada botón apunta al archivo directo; si falta alguno, se queda en la página de releases */
+    $$<HTMLAnchorElement>('[data-dl]').forEach((a) => {
+      const f = files[a.dataset.dl ?? '']
+      if (f) a.href = f.browser_download_url
+    })
     const version = rel.tag_name
-    $$<HTMLAnchorElement>('[data-download]').forEach((a) => (a.href = deb.browser_download_url))
     $$('[data-version]').forEach((el) => (el.textContent = version))
     $$('[data-version-btn]').forEach((el) => (el.textContent = version))
-    $$('[data-filename]').forEach((el) => (el.textContent = deb.name))
-    const mb = (deb.size / 1024 / 1024).toFixed(1).replace('.', ',')
-    $$('[data-size]').forEach((el) => (el.textContent = `${mb} MB · gratis y de código abierto`))
+    if (deb) {
+      $$('[data-filename]').forEach((el) => (el.textContent = deb.name))
+      const mb = (deb.size / 1024 / 1024).toFixed(1).replace('.', ',')
+      $$('[data-size]').forEach((el) => (el.textContent = `${mb} MB · gratis y de código abierto`))
+    }
   } catch {
     /* Sin red o límite de la API: los botones siguen llevando a la página de releases */
   }
